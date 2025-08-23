@@ -1,6 +1,6 @@
-numpy
-tensorflow
 streamlit
 opencv-python
+tensorflow
+numpy
 pillow
 twilio
