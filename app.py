@@ -14,6 +14,7 @@ model = tf.keras.models.load_model(MODEL_PATH)
 st.set_page_config(page_title="Mask Detection", page_icon="😷", layout="centered")
 
 # CSS: Smooth Fade-in Animation
+# CSS: Smooth Fade-in Animation + Animated Warning
 st.markdown("""
     <style>
     /* Smooth fade-in effect */
@@ -21,6 +22,14 @@ st.markdown("""
         0% { opacity: 0; transform: translateY(20px); }
         100% { opacity: 1; transform: translateY(0); }
     }
+
+    /* Gradient background animation */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
     .stApp {
         background: linear-gradient(to right, #add8e6, #000428, #004e92);
         background-size: cover;
@@ -39,6 +48,8 @@ st.markdown("""
         font-size: 18px;
         animation: fadeIn 1.5s ease-in-out;
     }
+
+    /* Custom warning with animated gradient */
     .custom-warning {
         padding: 15px;
         border-radius: 10px;
@@ -46,10 +57,12 @@ st.markdown("""
         font-size: 18px;
         font-weight: bold;
         color: white;
-        background: linear-gradient(90deg, #ff6600, #ffcc00);
+        background: linear-gradient(90deg, #ff6600, #ffcc00, #ff6600);
+        background-size: 200% 200%;
+        animation: gradientMove 4s ease infinite, fadeIn 2s ease-in-out;
         box-shadow: 0 0 15px rgba(255, 165, 0, 0.8);
-        animation: fadeIn 2s ease-in-out;
     }
+
     .footer {
         width: 100%;
         background-color: rgba(0,0,0,0.7);
@@ -64,8 +77,9 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+
 # TITLE
-st.title("😷 Face Mask Detection App")
+st.title("Face Mask Detection App")
 st.write("Upload an image OR paste a direct image URL to check if a person is wearing a mask.")
 
 # Warning Box
