@@ -1,0 +1,6 @@
+numpy
+tensorflow
+streamlit
+opencv-python
+pillow
+twilio
