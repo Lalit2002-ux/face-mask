@@ -1,6 +1,9 @@
 streamlit
-opencv-python-headless
+streamlit-webrtc>=0.63,<1
+av
+opencv-python-headless>=4.8
 tensorflow
 numpy
 pillow
+requests
 twilio
